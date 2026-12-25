@@ -1,113 +1,58 @@
-# Missão Voz 🌟
+# Missão Voz — Vingadores
 
-Brincadeira de estímulo à fala para crianças pequenas (a partir de uns 2–3 anos). A criança fala, e a voz dela aciona o poder do herói, que transforma a nuvem bagunceira numa nuvem feliz com arco-íris.
+Brincadeira de estímulo à fala para crianças pequenas: a voz da criança aciona o poder do herói. A criança fala, e o herói dos Vingadores responde com o seu poder — toda tentativa vira poder, sem erro e sem "game over".
 
-O projeto nasceu de uma necessidade real em casa e usa princípios de fonoaudiologia e terapia ocupacional: modelo de fala do adulto, pista visual, causa e efeito imediato e reforço positivo. **Não existe "erro" nem "game over"**: toda tentativa vira poder.
+A detecção de voz é 100% local, feita com a Web Audio API no próprio aparelho: nenhum áudio da criança sai do dispositivo. O projeto é um PWA e funciona offline depois de instalado.
 
-> ⚠️ É um apoio lúdico e não substitui avaliação nem terapia fonoaudiológica. O ideal é montar o banco de palavras junto com a fono que acompanha a criança.
+> É um apoio lúdico ao estímulo da fala e não substitui avaliação nem terapia fonoaudiológica.
+
+## Objetivo
+
+Estimular a fala de crianças pequenas de forma divertida e acolhedora, com modelo de fala do adulto, pista visual, causa e efeito imediato e reforço positivo. A força da animação vem da duração e do número de sílabas da fala, não do volume — assim a brincadeira não recompensa o grito.
+
+## Tema: Vingadores
+
+O tema do projeto é o dos Vingadores, com heróis como Homem de Ferro, Capitão América, Thor, Hulk, Viúva Negra e Gavião Arqueiro, cada um com suas cores e seu poder acionado pela voz da criança.
+
+Os heróis vêm da biblioteca pública [Superhero API](https://akabab.github.io/superhero-api/api), gratuita e sem chave de acesso. Ela reúne personagens, poderes e imagens de super-heróis em dados abertos, que podem ser consultados para montar a equipe, exibir as imagens dos personagens e relacionar cada herói ao seu poder durante as missões.
 
 ## Como funciona
 
-1. O alvo aparece com uma figura (emoji) e o app fala a palavra-modelo, com a voz gravada pelos pais ou com a voz do celular.
+1. O alvo aparece com uma figura e o aplicativo fala a palavra-modelo.
 2. O herói fica "escutando" e um brilho reage à voz da criança.
-3. Quando ela fala, sai o raio. A força da animação vem da **duração e do número de sílabas**, não do volume.
-4. A nuvem fica feliz, toca uma comemoração gravada pelos pais e a missão segue.
-5. Em silêncio, o herói incentiva e repete o modelo. Depois de duas tentativas, segue para a próxima palavra sem drama.
-6. Cada missão tem de 3 a 5 palavras (cerca de 2 a 3 minutos).
+3. Quando a criança fala, o poder do herói é acionado, com força proporcional à duração e às sílabas da fala.
+4. A missão comemora a tentativa e segue para a próxima palavra.
+5. Em silêncio, o herói incentiva e repete o modelo, sem drama.
 
-Tocar no alvo repete a palavra. Um botão discreto ✓, no canto, permite ao adulto marcar quando a criança falou certo. Isso alimenta o histórico sem que o app precise "julgar" a fala.
+## Tecnologias
 
-## Decisões de projeto
+- **React** — interface do aplicativo
+- **TypeScript** — tipagem e segurança do código
+- **Vite** — ambiente de desenvolvimento e build
+- **Web Audio** — detecção de voz 100% local no aparelho
+- **PWA** — instalável e com funcionamento offline
 
-| Decisão | Por quê |
-| --- | --- |
-| Detecção de voz em vez de reconhecimento de fala | Modelos como Whisper ou Vosk são treinados com fala adulta e erram muito com crianças de 3 anos, que simplificam sons de forma normal para a idade. Um "erro" do modelo frustraria a criança. Quem valida é o adulto (✓). |
-| Força pela duração e pelas sílabas, com teto de volume | Recompensar volume estimula grito, e grito frequente pode causar lesões nas pregas vocais (ex.: nódulos). |
-| Limiar relativo ao ruído do ambiente + sensibilidade | Calibração em 1 toque e ajuste fino para criança que fala baixinho. |
-| Banco de palavras pela ordem de aquisição fonológica | Vogais e P, B, M, T, D primeiro. LH, NH, R e encontros consonantais ficam para depois. |
-| Tudo local (IndexedDB) | Voz de criança é dado sensível (LGPD, art. 14). Nenhum áudio sai do aparelho. |
-| Temas plugáveis | O repositório traz só um tema original. Temas pessoais ficam fora do Git. |
-| Botões de segurar | A área dos pais (3 s) e a saída (1,5 s) não abrem com toque acidental. |
+## Como executar
 
-## Arquitetura
-
-```
-src/
-  audio/
-    context.ts        AudioContext único (desbloqueio no iOS)
-    VoiceDetector.ts  Web Audio: passa-faixa 250–3500 Hz, RMS, limiar adaptativo,
-                      segmentação de fala e estimativa de sílabas por picos de energia
-    playback.ts       reprodução das gravações + voz do celular (speechSynthesis) como reserva
-    recorder.ts       MediaRecorder reaproveitando o stream do microfone
-    sfx.ts            efeitos sintetizados (sem arquivos de som)
-  data/words.ts       banco de palavras por nível + força da animação
-  storage/db.ts       IndexedDB sem dependências: configurações, gravações e tentativas
-  themes/             tema padrão + carregamento automático de temas locais
-  screens/            Início, Missão, Fim e Área dos pais
-public/sw.js          service worker: funciona offline depois do primeiro acesso
-```
-
-Stack: React 19 + TypeScript + Vite, PWA instalável, sem backend.
-
-## Rodando
+Pré-requisito: [Node.js](https://nodejs.org/) instalado.
 
 ```bash
 npm install
-npm run dev        # no computador: http://localhost:5173
-npm run celular    # na rede local, com HTTPS autoassinado (o microfone exige HTTPS)
+npm run dev
 ```
 
-Com `npm run celular`, abra no celular o endereço `https://<ip-do-computador>:5173`, aceite o aviso do certificado e use "Adicionar à tela inicial".
+Depois, abra no navegador o endereço local exibido no terminal.
 
-Para usar sempre, publique o build (`npm run build`, pasta `dist/`) em qualquer hospedagem com HTTPS, como GitHub Pages, Vercel ou Netlify.
+Para gerar a versão de produção:
 
-### Primeiro uso (adulto)
-
-1. Segure ⚙️ por 3 segundos para abrir a área dos pais.
-2. Libere o microfone e toque em **Calibrar ruído do ambiente**, em silêncio.
-3. Peça para a criança falar e ajuste a sensibilidade até a barra passar da linha com a voz normal dela.
-4. Grave algumas **comemorações** e **incentivos** com a voz da família. Opcionalmente, grave você falando cada palavra.
-5. Escolha o nível e quantas palavras por missão.
-
-## Criando um tema pessoal (fora do Git)
-
-O zip já vem com um exemplo completo em `src/themes/local/aranha/`: herói com imagens, teia no lugar do raio, rede prendendo o alvo e palavras do tema. Basta colocar as imagens em `imagens/`, seguindo o `COLOQUE-AQUI.md`. Se quiser montar outro do zero:
-
-Crie `src/themes/local/<nome>/theme.tsx`. A pasta `src/themes/local/` está no `.gitignore`.
-
-```tsx
-import type { Theme } from '../../../types';
-import heroiImg from './heroi.png';
-import heroiFelizImg from './heroi-feliz.png';
-import alvoImg from './alvo.png';
-import alvoPresoImg from './alvo-preso.png';
-
-const theme: Theme = {
-  id: 'meu-tema',
-  name: 'Meu tema',
-  colors: { bg: '#1a1a40', bgAccent: '#c62828', primary: '#c62828', power: '#ffffff', text: '#ffffff' },
-  powerWord: 'Fiu!',
-  fallbackCheers: ['Isso mesmo!', 'Que poder incrível!'],
-  fallbackEncourage: ['Vamos juntos de novo?'],
-  extraWords: [{ id: 'pula', text: 'Pula!', emoji: '🦘', level: 2, syllables: 2 }],
-  Hero: ({ mood }) => <img src={mood === 'happy' ? heroiFelizImg : heroiImg} alt="" style={{ width: '100%' }} />,
-  Target: ({ caught }) => <img src={caught ? alvoPresoImg : alvoImg} alt="" style={{ width: '100%' }} />,
-};
-
-export default theme;
+```bash
+npm run build
 ```
 
-Depois é só escolher o tema na área dos pais.
+## Licença
 
-## Próximos passos
+Este projeto é distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 
-- [ ] Espelho de praxia: câmera frontal em modo espelho + personagem mostrando o formato da boca
-- [ ] Gráfico de evolução por som/fonema
-- [ ] Cadastro de palavras novas pela área dos pais
-- [ ] Relatório em PDF para a fono
-- [ ] Experimento opcional de keyword spotting offline, só como dado para o adulto, nunca para "reprovar"
-- [ ] Testes unitários do `VoiceDetector` (sinais sintéticos) e testes E2E com microfone falso (Playwright)
-
-## Privacidade
-
-Nada é enviado para servidores. Gravações, configurações e histórico ficam no IndexedDB do navegador do aparelho. Para apagar tudo, limpe os dados do site nas configurações do navegador.
+## Autora
+Juliana Carmem Costa — estudante de Medicina (FAG) e Terapia Ocupacional (UniFatecie), ex-programadora.
+GitHub: https://github.com/julianakrmem
