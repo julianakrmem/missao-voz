@@ -1,7 +1,7 @@
 import type { HeroMood, Theme } from '../../types';
 
-// Tema padrão, 100% original e livre de direitos autorais:
-// a Heroína/Herói Estelar lança um raio de estrelas que arruma as Nuvens Bagunceiras.
+// Tema dos Vingadores: Homem de Ferro, Capitão América, Thor, Hulk, Viúva Negra e Gavião Arqueiro.
+// a voz da criança aciona o poder do herói nas missões.
 
 function Hero({ mood }: { mood: HeroMood }) {
   const mouth = {
@@ -14,21 +14,21 @@ function Hero({ mood }: { mood: HeroMood }) {
   const armUp = mood === 'firing' || mood === 'happy';
   return (
     <svg viewBox="0 0 200 240" className={`hero hero--${mood}`} aria-hidden>
-      <path d="M62 120 Q40 200 48 220 L152 220 Q160 200 138 120 Z" fill="#ff8a3d" />
-      <rect x="78" y="196" width="18" height="34" rx="9" fill="#1f8f83" />
-      <rect x="104" y="196" width="18" height="34" rx="9" fill="#1f8f83" />
-      <rect x="60" y="112" width="80" height="94" rx="34" fill="#2bb3a3" />
+      <path d="M62 120 Q40 200 48 220 L152 220 Q160 200 138 120 Z" fill="#1e4f9c" />
+      <rect x="78" y="196" width="18" height="34" rx="9" fill="#2e7d32" />
+      <rect x="104" y="196" width="18" height="34" rx="9" fill="#2e7d32" />
+      <rect x="60" y="112" width="80" height="94" rx="34" fill="#c62828" />
       <polygon
         points="100,132 106,148 123,148 109,158 114,174 100,164 86,174 91,158 77,148 94,148"
-        fill="#ffd84d"
+        fill="#f5b301"
       />
-      <rect x="40" y="128" width="22" height="56" rx="11" fill="#2bb3a3" transform="rotate(14 51 132)" />
+      <rect x="40" y="128" width="22" height="56" rx="11" fill="#c62828" transform="rotate(14 51 132)" />
       <g className="hero__arm" transform={armUp ? 'rotate(-125 148 132)' : 'rotate(-14 148 132)'}>
-        <rect x="138" y="128" width="22" height="56" rx="11" fill="#2bb3a3" />
-        <circle cx="149" cy="186" r="12" fill="#ffd84d" />
+        <rect x="138" y="128" width="22" height="56" rx="11" fill="#c62828" />
+        <circle cx="149" cy="186" r="12" fill="#f5b301" />
       </g>
       <line x1="100" y1="30" x2="100" y2="12" stroke="#c9d3ee" strokeWidth="5" strokeLinecap="round" />
-      <polygon points="100,0 104,9 113,9 106,14 108,23 100,18 92,23 94,14 87,9 96,9" fill="#ffd84d" />
+      <polygon points="100,0 104,9 113,9 106,14 108,23 100,18 92,23 94,14 87,9 96,9" fill="#f5b301" />
       <circle cx="100" cy="76" r="50" fill="#f4f7ff" stroke="#c9d3ee" strokeWidth="4" />
       <ellipse cx="100" cy="80" rx="36" ry="28" fill="#2c3e78" />
       <ellipse cx="86" cy="76" rx="7" ry={mood === 'happy' ? 3 : 9} fill="#fff" />
@@ -45,7 +45,7 @@ function Target({ caught }: { caught: boolean }) {
       {caught && (
         <g strokeWidth="10" fill="none" strokeLinecap="round">
           <path d="M30 170 Q110 60 190 170" stroke="#ff6b6b" />
-          <path d="M44 170 Q110 78 176 170" stroke="#ffd84d" />
+          <path d="M44 170 Q110 78 176 170" stroke="#f5b301" />
           <path d="M58 170 Q110 96 162 170" stroke="#5ad17a" />
           <path d="M72 170 Q110 114 148 170" stroke="#4dabff" />
         </g>
@@ -79,18 +79,18 @@ function Target({ caught }: { caught: boolean }) {
 
 const theme: Theme = {
   id: 'heroi-estelar',
-  name: 'Herói Estelar',
+  name: 'Vingadores',
   colors: {
     bg: '#1d2b5c',
     bgAccent: '#3a4f9a',
-    primary: '#2bb3a3',
-    power: '#ffd84d',
+    primary: '#c62828',
+    power: '#f5b301',
     text: '#ffffff',
   },
   powerWord: 'Zuum!',
   fallbackCheers: ['Isso mesmo!', 'Uau, que poder!', 'Muito bem!', 'Você conseguiu!'],
   fallbackEncourage: ['Vamos juntos de novo?', 'Mais uma vez, bem forte!'],
-  extraWords: [{ id: 'estrela-zum', text: 'Zuum!', emoji: '⭐', level: 1, syllables: 1 }],
+  extraWords: [{ id: 'estrela-zum', text: 'Zuum!', emoji: '🛡️', level: 1, syllables: 1 }],
   Hero,
   Target,
 };
